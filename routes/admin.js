@@ -2,17 +2,45 @@ const express = require('express');
 
 const adminController = require('../controllers/admin');
 
+const {check, body} = require("express-validator");
+
 const router = express.Router();
 
 router.get('/products', adminController.checkIsLogged, adminController.getProducts);
 
 router.get('/add-product', adminController.checkIsLogged, adminController.getAddProduct );
 
-router.post('/add-product', adminController.checkIsLogged, adminController.postAddProduct );
+router.post('/add-product',
+    [
+        body('title')
+            .isString()
+            .isLength({min: 3})
+            .trim(),
+        body('price')
+            .isFloat()
+            .withMessage('Please enter a valid number.'),
+        body('description')
+            .isLength({min: 5, max: 400})
+            .trim()
+    ],adminController.checkIsLogged, adminController.postAddProduct );
+
 
 router.get('/edit-product/:productId', adminController.checkIsLogged, adminController.getEditProduct);
 
-router.post('/edit-product', adminController.checkIsLogged, adminController.postEditProduct );
+router.post('/edit-product', 
+    [
+        body('title')
+            .isString()
+            .isLength({min: 3})
+            .trim(),
+        body('price')
+            .isFloat()
+            .withMessage('Please enter a valid number.'),
+        body('description')
+            .isLength({min: 5, max: 400})
+            .trim()
+    ],
+    adminController.checkIsLogged, adminController.postEditProduct );
 
 router.delete('/product/:productId', adminController.checkIsLogged, adminController.deleteProduct);
 
