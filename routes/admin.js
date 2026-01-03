@@ -4,16 +4,16 @@ const adminController = require('../controllers/admin');
 
 const router = express.Router();
 
-router.get('/products', adminController.getProducts);
+router.get('/products', adminController.checkIsLogged, adminController.getProducts);
 
-router.get('/add-product', adminController.getAddProduct );
+router.get('/add-product', adminController.checkIsLogged, adminController.getAddProduct );
 
-router.post('/add-product', adminController.postAddProduct );
+router.post('/add-product', adminController.checkIsLogged, adminController.postAddProduct );
 
-router.get('/edit-product/:productId', adminController.getEditProduct);
+router.get('/edit-product/:productId', adminController.checkIsLogged, adminController.getEditProduct);
 
-router.post('/edit-product',  adminController.postEditProduct );
-    
-router.delete('/product/:productId', adminController.deleteProduct);
+router.post('/edit-product', adminController.checkIsLogged, adminController.postEditProduct );
+
+router.delete('/product/:productId', adminController.checkIsLogged, adminController.deleteProduct);
 
 module.exports = router;
