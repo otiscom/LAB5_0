@@ -15,12 +15,14 @@ router.post('/add-product',
         body('title')
             .isString()
             .isLength({min: 3})
+            .withMessage('Title should be at least 3 characters long.')
             .trim(),
         body('price')
             .isFloat()
             .withMessage('Please enter a valid number.'),
         body('description')
             .isLength({min: 5, max: 400})
+            .withMessage('Description should be 5–400 characters long.')
             .trim()
     ],adminController.checkIsLogged, adminController.postAddProduct );
 
@@ -32,12 +34,14 @@ router.post('/edit-product',
         body('title')
             .isString()
             .isLength({min: 3})
+            .withMessage('Title should be at least 3 characters long.')
             .trim(),
         body('price')
             .isFloat()
             .withMessage('Please enter a valid number.'),
         body('description')
             .isLength({min: 5, max: 400})
+            .withMessage('Description should be 5–400 characters long.')
             .trim()
     ],
     adminController.checkIsLogged, adminController.postEditProduct );
