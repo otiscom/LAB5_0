@@ -6,7 +6,7 @@
         <%- include('../includes/navigation.ejs') %>
 
             <main>
-                <% if (prods.length > 0) { %>
+                <% if (prods.length> 0) { %>
                     <div class="grid">
                         <% for (let product of prods) { %>
                             <article class="card product-item">
@@ -20,7 +20,7 @@
                                 </div>
                                 <div class="card__content">
                                     <h2 class="product__price">
-                                        <%= product.price %><nbsp/>zł
+                                        <%= product.price %> PLN
                                     </h2>
                                     <p class="product__description">
                                         <%= product.description %>
@@ -28,16 +28,24 @@
                                 </div>
                                 <div class="card__actions">
                                     <a href="/admin/edit-product/<%= product._id %>?edit=true" class="btn">Edit</a>
-                                    <input type="hidden" value="<%= product._id %>" name="productId">
-                                    <input type="hidden" name="_csrf" value="<%= cToken %>">
-                                    <button class="btn" type="button" onclick="removeProduct(this)">Delete</button>
+                                    <form action="/admin/delete-product" method="POST">
+                                        <input type="hidden" value="<%= product._id %>" name="productId">
+                                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                        <button class="btn" type="button"
+                                            onclick="this.closest('form').submit()">Delete</button>
+                                    </form>
                                 </div>
                             </article>
                             <% } %>
                     </div>
-                    <% } else { %>
-                        <h1>No Products Found!</h1>
-                        <% } %>
+
+                    <%- include('../includes/pagination.ejs', { currentPage: currentPage, nextPage: nextPage,
+                        previousPage: previousPage, lastPage: lastPage, hasNextPage: hasNextPage, hasPreviousPage:
+                        hasPreviousPage }) %>
+
+                        <% } else { %>
+                            <h1>No Products Found!</h1>
+                            <% } %>
             </main>
             <%- include('../includes/end.ejs') %>
-            <script src="/js/admin.js"></script>
+                <script src="/js/admin.js"></script>

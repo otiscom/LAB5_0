@@ -137,12 +137,33 @@ exports.postEditProduct = async (req, res, next) => {
 };
 
 exports.getProducts = async (req, res, next) => {
+  const ITEMS_PER_PAGE = 3;
+  const page = Math.max(parseInt(req.query.page || "1", 10), 1);
+  
   try{
-    const products = await Product.find({ userId: req.session.user._id });
+const result = await Product.paginate(
+      { userId: req.session.user._id },
+      {
+        page: page,
+        limit: ITEMS_PER_PAGE,
+        sort: { _id: -1 },
+      }
+    );
+
+    if (result.pages > 0 && page > result.pages) {
+      return res.redirect(`/admin/products?page=${result.pages}`);
+    }
     res.render("admin/products", {
-      prods: products,
+      prods: result.docs,
       pageTitle: "Admin Products",
       path: "/admin/products",
+      currentPage: result.page,
+      hasNextPage: result.hasNextPage,
+      hasPreviousPage: result.hasPrevPage,
+      nextPage: result.nextPage,
+      previousPage: result.prevPage,
+      lastPage: result.pages,
+      csrfToken: req.csrfToken()
     });
   }catch(err){
     const error = new Error(err);

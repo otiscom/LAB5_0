@@ -24,6 +24,7 @@
     "express-validator": "^7.2.0",
     "mongodb": "^6.10.0",
     "mongoose": "^8.7.3",
+    "mongoose-paginate-v2": "^1.9.1",
     "multer": "^2.0.2",
     "pdfkit": "^0.17.1",
     "sequelize": "^6.24.0",
